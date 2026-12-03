@@ -10,7 +10,8 @@
   },
   "workspaces": [
     "core",
-    "apollo"
+    "apollo",
+    "moltsets"
   ],
   "scripts": {
     "postinstall": "bun run --cwd core build"
