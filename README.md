@@ -14,6 +14,7 @@ consuming app can pull both without knowing which vendor is behind it.
 | --- | --- | --- |
 | `core/` | the `EngagementSource` contract + normalized types | `@absolutejs/engagement` |
 | `apollo/` | [Apollo.io](https://apollo.io) | `@absolutejs/engagement-apollo` |
+| `moltsets/` | [Moltsets](https://moltsets.com), search and enrichment only | `@absolutejs/engagement-moltsets` |
 
 Add a provider by dropping a new `./<name>/` workspace that implements `EngagementSource`
 and publishes as `@absolutejs/engagement-<name>` — same shape as every other adapter
