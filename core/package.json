@@ -44,7 +44,7 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -59,7 +59,13 @@
     "./manifest.json": "./dist/manifest.json"
   },
   "absolutejs": {
-    "manifestContract": 2
+    "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "standaloneSlots": [
+        "source"
+      ]
+    }
   },
   "dependencies": {
     "@absolutejs/manifest": "^0.10.0",

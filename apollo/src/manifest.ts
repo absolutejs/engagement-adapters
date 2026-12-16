@@ -43,7 +43,7 @@ export const manifest = defineManifest<ApolloOptions>()({
         peers: [
           {
             name: "@absolutejs/engagement",
-            range: ">=0.0.10 <0.1",
+            range: ">=0.0.12 <0.1",
             reason: "Shared engagement contracts and rate-limit identity",
           },
         ],
@@ -52,7 +52,7 @@ export const manifest = defineManifest<ApolloOptions>()({
         baseUrl: Type.Optional(
           Type.String({
             description:
-              "Apollo-compatible API origin. Leave empty for the official Apollo API.",
+              "Apollo-compatible API origin. Omit for the official Apollo API.",
             format: "uri",
             title: "API origin",
           }),

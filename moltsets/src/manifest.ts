@@ -49,7 +49,11 @@ export const manifest = defineManifest<MoltsetsOptions>()({
           },
         ],
       },
-      settings: Type.Object({}),
+      settings: Type.Object({
+        timeoutMs: Type.Optional(
+          Type.Integer({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER }),
+        ),
+      }),
       title: "Moltsets",
       wiring: {
         code: "moltsetsSource({ apiKey: ${env.MOLTSETS_API_KEY}, ...${settings} })",

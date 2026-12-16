@@ -72,3 +72,7 @@ Documentation calls account endpoints free, but the tested account's billing res
 A 50-company first pass returned work emails at 35 companies. Additional title searches raised raw availability to 42, but one recovery was a false employer match: Calendly customers with booking-page websites were returned under calendly.com. A domain match is a provider assertion, not verified employment. Callers must reconcile employer labels, official evidence and role relevance; the adapter does not perform independent verification. First-page title matches can include junior roles, assistants and unrelated executives. Distinct profile URLs with matching names must not be merged on name alone.
 
 Live name-plus-company lookups incremented the account search quota, while the enrichment counter remained unchanged. Use returned account counters and operation-specific telemetry instead of inferring a quota bucket from the SDK method name. Operational fixtures cover provider errors, cancellation, timeouts, rate limits, rejected-row accounting and ambiguous company records. They do not establish application save/export or production acceptance.
+
+## Doctor
+
+Run `absolute doctor --engagement` or `absolute doctor --engagement-moltsets` with Doctor 0.18. Doctor checks the API key argument and injected fetch callback without contacting the provider. Runtime credentials and account permissions remain unverified.

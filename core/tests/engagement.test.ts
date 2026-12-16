@@ -18,7 +18,7 @@ describe("Engagement contracts", () => {
       configPath: "source",
       contract: "engagement/source",
       description: "Who provides sales enrichment and outreach activity",
-      known: ["@absolutejs/engagement-apollo"],
+      known: ["@absolutejs/engagement-apollo", "@absolutejs/engagement-moltsets"],
       required: true,
     });
     expect(manifest.wiring[0]?.server?.code).toBe(
