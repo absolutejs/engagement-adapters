@@ -7,52 +7,59 @@
     },
     "apollo": {
       "name": "@absolutejs/engagement-apollo",
-      "version": "0.0.20",
+      "version": "0.0.21",
       "dependencies": {
         "@absolutejs/manifest": "^0.10.0",
         "typebox": "^1.4.8",
       },
       "devDependencies": {
         "@absolutejs/changelog": "^0.10.0",
-        "@absolutejs/engagement": "0.0.14",
+        "@absolutejs/engagement": "0.0.15",
         "@types/bun": "1.3.14",
         "prettier": "3.8.1",
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@absolutejs/engagement": ">=0.0.12 <0.1",
+        "@absolutejs/engagement": ">=0.0.15 <0.1",
       },
     },
     "core": {
       "name": "@absolutejs/engagement",
-      "version": "0.0.14",
+      "version": "0.0.15",
       "dependencies": {
         "@absolutejs/manifest": "^0.10.0",
         "typebox": "^1.4.8",
       },
       "devDependencies": {
         "@absolutejs/changelog": "^0.10.0",
-        "@types/bun": "1.3.14",
-        "prettier": "3.8.1",
-        "typescript": "5.9.3",
-      },
-    },
-    "moltsets": {
-      "name": "@absolutejs/engagement-moltsets",
-      "version": "0.0.3",
-      "dependencies": {
-        "@absolutejs/manifest": "^0.10.0",
-        "typebox": "^1.4.8",
-      },
-      "devDependencies": {
-        "@absolutejs/changelog": "^0.10.0",
-        "@absolutejs/engagement": "0.0.14",
+        "@absolutejs/health": "0.7.0",
         "@types/bun": "1.3.14",
         "prettier": "3.8.1",
         "typescript": "5.9.3",
       },
       "peerDependencies": {
-        "@absolutejs/engagement": ">=0.0.10 <0.1",
+        "@absolutejs/health": ">=0.6.0 <0.8.0",
+      },
+      "optionalPeers": [
+        "@absolutejs/health",
+      ],
+    },
+    "moltsets": {
+      "name": "@absolutejs/engagement-moltsets",
+      "version": "0.0.4",
+      "dependencies": {
+        "@absolutejs/manifest": "^0.10.0",
+        "typebox": "^1.4.8",
+      },
+      "devDependencies": {
+        "@absolutejs/changelog": "^0.10.0",
+        "@absolutejs/engagement": "0.0.15",
+        "@types/bun": "1.3.14",
+        "prettier": "3.8.1",
+        "typescript": "5.9.3",
+      },
+      "peerDependencies": {
+        "@absolutejs/engagement": ">=0.0.15 <0.1",
       },
     },
   },
@@ -64,6 +71,8 @@
     "@absolutejs/engagement-apollo": ["@absolutejs/engagement-apollo@workspace:apollo"],
 
     "@absolutejs/engagement-moltsets": ["@absolutejs/engagement-moltsets@workspace:moltsets"],
+
+    "@absolutejs/health": ["@absolutejs/health@0.7.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "elysia": "^2.0.0-rc.0" }, "optionalPeers": ["elysia"] }, "sha512-YwVdvUzld3Yy/pSi0T82/iroqI4n+JIQMqy6LqGJSSyoXIvpJYO0WFZ+MJtJLRzfpLXwDmwi3Bcoh5gQLk7YnQ=="],
 
     "@absolutejs/manifest": ["@absolutejs/manifest@0.10.0", "", { "peerDependencies": { "typebox": ">=1.3.0 <2" }, "bin": { "absolute-manifest": "dist/cli.js" } }, "sha512-aBzi7PPFfEl51DdJfB2XXT5KHBiLlB0KeNHsU68XnfeqZmjOtFdxlcxYjbGep94sDTCgAbapNLCT+D4azDL5Eg=="],
 

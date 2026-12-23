@@ -24,8 +24,8 @@ export class EngagementProviderError extends Error {
 /**
  * Thrown by an adapter when the provider reports a rate limit (e.g. HTTP 429), so
  * a consumer can DEFER (retry when the window resets) instead of mistaking it for
- * "no results found". Other failures still resolve to null/[] — only an explicit
- * rate limit throws, because only it is meaningfully retryable-later.
+ * "no results found". Other provider failures throw EngagementProviderError (or an
+ * adapter subclass); null/[] means the provider genuinely found nothing.
  */
 export class RateLimitError extends Error {
   constructor(public readonly provider: string) {
@@ -276,3 +276,5 @@ export {
   companyIdentityMatch,
   selectCompanyIdentity,
 } from "./companyIdentity";
+
+export { watchEngagementSource } from "./healthLog";

@@ -10,6 +10,7 @@ import {
   EngagementProviderError,
   PersonSearchPartialError,
   RateLimitError,
+  watchEngagementSource,
 } from "@absolutejs/engagement";
 import type {
   ActivityQuery,
@@ -506,9 +507,9 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
   };
 
   // Sent-email activity with open/reply state, normalized to EngagementActivity. The
-  // emailer-messages search is plan-gated on Apollo's side; an unsupported plan or a
-  // changed payload shape yields [] (never throws). Verify field mapping live before
-  // relying on it.
+  // emailer-messages search is plan-gated on Apollo's side: a plan refusal throws like
+  // any provider failure, while a changed payload shape yields []. Verify field
+  // mapping live before relying on it.
   const listActivities = async (
     query: ActivityQuery,
   ): Promise<EngagementActivity[]> => {
@@ -555,12 +556,13 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
       : activities;
   };
 
-  return {
+  // Every call is recorded for `@absolutejs/engagement/health`.
+  return watchEngagementSource({
     enrichCompany,
     enrichPerson,
     id: "apollo",
     listActivities,
     searchPeople,
     searchCompanies,
-  };
+  });
 };

@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "apolloSource records every call for @absolutejs/engagement/health (engagement_providers); requires @absolutejs/engagement 0.0.15",
+					"symbols": [
+						"apolloSource"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.0.21"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Describe engagement adapter wiring and required inputs for Doctor."
 				}
 			],

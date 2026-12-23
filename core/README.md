@@ -42,3 +42,31 @@ Results expose `revealsAttempted`, `revealsConfirmed` and per-ID `outcomes`. A l
 ## Doctor
 
 Run `absolute doctor --engagement` with Doctor 0.18 to review direct Apollo and Moltsets constructors. The check does not call enrichment services or spend provider credits. A constructor alone does not establish which provider the application selects.
+
+## Health
+
+`@absolutejs/engagement/health` gives `@absolutejs/health` one check,
+`engagement_providers`, judged per provider method (`apollo:searchPeople`,
+`moltsets:enrichPerson`).
+
+```ts
+import { createHealthChecker } from "@absolutejs/health";
+import { createEngagementHealthChecks } from "@absolutejs/engagement/health";
+
+const checker = createHealthChecker({ checks: createEngagementHealthChecks() });
+```
+
+`@absolutejs/engagement-apollo` and `-moltsets` record every call already. For
+your own source, return `watchEngagementSource(source)`; other properties are
+kept and wrapping twice records once.
+
+A refused key (401), refused access (403) or exhausted credits (402, or
+Apollo's `BILLING.LIMIT.CREDITS_EXHAUSTED`) fails at once. Rate limits
+(`RateLimitError`), timeouts, unreachable or failing providers and unreadable
+answers fail after repeated failures. A `PersonSearchPartialError` is judged by
+the reveal failure that stopped it. A `RangeError` (the caller's own input) and
+an abort of the caller's `signal` aren't recorded. The check keeps provider
+and method names and outcome kinds only: never a person, company, email or
+key.
+
+`@absolutejs/health` 0.6 or 0.7 is an optional peer, used for types only.
