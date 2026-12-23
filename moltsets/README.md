@@ -76,3 +76,9 @@ Live name-plus-company lookups incremented the account search quota, while the e
 ## Doctor
 
 Run `absolute doctor --engagement` or `absolute doctor --engagement-moltsets` with Doctor 0.18. Doctor checks the API key argument and injected fetch callback without contacting the provider. Runtime credentials and account permissions remain unverified.
+
+## Health
+
+Nothing to wire: every call is recorded for the `engagement_providers` check
+in `@absolutejs/engagement/health` (0.0.15+), keyed by method. See that
+package's README for what fails the check.

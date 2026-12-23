@@ -1,6 +1,7 @@
 import {
   selectCompanyIdentity,
   RateLimitError,
+  watchEngagementSource,
   type EngagementSource,
   type NormalizedPerson,
   type NormalizedCompany,
@@ -43,8 +44,9 @@ export class MoltsetsError extends Error {
     public readonly status: number,
     public readonly code: string,
     public readonly operation: MoltsetsOperation,
+    options?: ErrorOptions,
   ) {
-    super(`moltsets: ${operation} failed (${status}, ${code})`);
+    super(`moltsets: ${operation} failed (${status}, ${code})`, options);
     this.name = "MoltsetsError";
   }
 }
@@ -147,9 +149,11 @@ export const createMoltsetsClient = (options: MoltsetsOptions) => {
             : AbortSignal.timeout(timeoutMs),
         },
       );
-    } catch {
+    } catch (error) {
       if (signal?.aborted) signal.throwIfAborted();
-      throw new MoltsetsError(0, "transport_outcome_unknown", operation);
+      throw new MoltsetsError(0, "transport_outcome_unknown", operation, {
+        cause: error,
+      });
     }
     let payload: unknown;
     try {
@@ -447,7 +451,8 @@ export const moltsetsSource = (options: MoltsetsOptions) => {
   } satisfies EngagementSource & {
     client: ReturnType<typeof createMoltsetsClient>;
   };
-  return {
+  // Every call is recorded for `@absolutejs/engagement/health`.
+  return watchEngagementSource({
     ...source,
     async enrichCompany(
       query: Parameters<NonNullable<EngagementSource["enrichCompany"]>>[0],
@@ -465,5 +470,5 @@ export const moltsetsSource = (options: MoltsetsOptions) => {
           ? (result.companies[0] ?? null)
           : null;
     },
-  };
+  });
 };

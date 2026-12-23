@@ -6,6 +6,26 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "MoltsetsError takes an optional ErrorOptions (cause)",
+					"symbols": [
+						"MoltsetsError"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "moltsetsSource records every call for @absolutejs/engagement/health (engagement_providers); a transport failure keeps its cause so a timeout is told apart; requires @absolutejs/engagement 0.0.15",
+					"symbols": [
+						"moltsetsSource"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.0.4"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Describe engagement adapter wiring and required inputs for Doctor."
 				}
 			],

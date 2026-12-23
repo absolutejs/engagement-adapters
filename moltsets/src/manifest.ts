@@ -44,8 +44,9 @@ export const manifest = defineManifest<MoltsetsOptions>()({
         peers: [
           {
             name: "@absolutejs/engagement",
-            range: ">=0.0.10 <0.1",
-            reason: "Shared engagement contracts and rate-limit identity",
+            range: ">=0.0.15 <0.1",
+            reason:
+              "Shared engagement contracts, rate-limit identity and health recording",
           },
         ],
       },

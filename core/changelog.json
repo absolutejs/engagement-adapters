@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "@absolutejs/engagement/health: an engagement_providers check for @absolutejs/health, judged per provider method; watchEngagementSource records a source's calls (the provider packages wrap theirs). Exhausted credits or a refused key fail at once",
+					"symbols": [
+						"watchEngagementSource"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.0.15"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Describe engagement adapter wiring and required inputs for Doctor."
 				}
