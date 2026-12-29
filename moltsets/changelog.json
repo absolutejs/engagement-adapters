@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Bound normalized company results, distinguish blank estimates from zero and retain cancellation, envelope and throttling semantics.",
+					"symbols": [
+						"moltsetsSource"
+					]
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.0.6"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Ship offline engagement-moltsets diagnostics through the ./diagnostics export for Doctor 0.147.0 and later."
 				}
