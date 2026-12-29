@@ -64,7 +64,11 @@ const record = (v: unknown): v is JsonRecord =>
 const str = (v: unknown) =>
   typeof v === "string" && v.trim() ? v.trim() : null;
 const count = (v: unknown) => {
-  if ((typeof v !== "number" && typeof v !== "string") || v === "") return null;
+  if (
+    (typeof v !== "number" && typeof v !== "string") ||
+    (typeof v === "string" && !v.trim())
+  )
+    return null;
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
@@ -155,12 +159,21 @@ export const createMoltsetsClient = (options: MoltsetsOptions) => {
         cause: error,
       });
     }
+    signal?.throwIfAborted();
     let payload: unknown;
     try {
       payload = await response.json();
     } catch {
+      signal?.throwIfAborted();
+      if (response.status === 429)
+        throw new MoltsetsRateLimitError(
+          "rate_limited",
+          count(response.headers.get("Retry-After")),
+          operation,
+        );
       throw new MoltsetsError(response.status, "invalid_response", operation);
     }
+    signal?.throwIfAborted();
     const metadata =
       record(payload) && record(payload.metadata) ? payload.metadata : {};
     const retryAfterSeconds =
@@ -178,7 +191,7 @@ export const createMoltsetsClient = (options: MoltsetsOptions) => {
     }
     if (
       !record(payload) ||
-      !["ok", "not_found"].includes(String(payload.status)) ||
+      (payload.status !== "ok" && payload.status !== "not_found") ||
       !(payload.results === null || record(payload.results))
     )
       throw new MoltsetsError(502, "invalid_response", operation);
@@ -431,10 +444,11 @@ export const moltsetsSource = (options: MoltsetsOptions) => {
         throw new TypeError("Invalid company domain");
       if (!employer && !query.name?.trim())
         throw new TypeError("Company name or domain is required");
+      const limit = boundedLimit(query.limit ?? 5);
       const result = await client.searchCompanies(
         {
           ...(employer ? { domain: employer } : { query: query.name }),
-          limit: boundedLimit(query.limit ?? 5),
+          limit,
         },
         query.signal,
       );
@@ -442,7 +456,8 @@ export const moltsetsSource = (options: MoltsetsOptions) => {
       return {
         companies: returned
           .map(normalizeCompany)
-          .filter((c) => !employer || c.domain === employer),
+          .filter((c) => !employer || c.domain === employer)
+          .slice(0, limit),
         searchRequests: 1,
         recordsReturned: returned.length,
         metadata: result.metadata,
