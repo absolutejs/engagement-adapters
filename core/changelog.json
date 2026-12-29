@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Ship offline engagement diagnostics through the ./diagnostics export for Doctor 0.147.0 and later."
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.0.16"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "@absolutejs/engagement/health: an engagement_providers check for @absolutejs/health, judged per provider method; watchEngagementSource records a source's calls (the provider packages wrap theirs). Exhausted credits or a refused key fail at once",
 					"symbols": [
 						"watchEngagementSource"

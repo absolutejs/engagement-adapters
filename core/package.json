@@ -13,7 +13,8 @@
     "LICENSE",
     "README.md",
     "changelog.json",
-    "dist"
+    "dist",
+    "diagnostics.mjs"
   ],
   "keywords": [
     "absolutejs",
@@ -45,7 +46,7 @@
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -62,7 +63,8 @@
       "types": "./dist/health.d.ts",
       "import": "./dist/health.js",
       "default": "./dist/health.js"
-    }
+    },
+    "./diagnostics": "./diagnostics.mjs"
   },
   "absolutejs": {
     "manifestContract": 2,
@@ -71,7 +73,9 @@
       "standaloneSlots": [
         "source"
       ]
-    }
+    },
+    "doctorContract": 1,
+    "doctorHostChecks": true
   },
   "dependencies": {
     "@absolutejs/manifest": "^0.10.0",
