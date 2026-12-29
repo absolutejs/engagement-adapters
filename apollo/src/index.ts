@@ -427,6 +427,7 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
         ...(signal ? [signal] : []),
       ]),
     });
+    signal?.throwIfAborted();
     if (res.status === 429) throw new RateLimitError("apollo");
     if (res.status === 404 && !body) return null;
     if (!res.ok)
@@ -435,6 +436,7 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
         body ? "company search" : "company enrichment",
       );
     const value: unknown = await res.json();
+    signal?.throwIfAborted();
     if (!isRecord(value))
       throw new EngagementProviderError(
         "apollo",
@@ -513,8 +515,16 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
   const listActivities = async (
     query: ActivityQuery,
   ): Promise<EngagementActivity[]> => {
+    const limit = query.limit ?? DEFAULT_ACTIVITY_LIMIT;
+    if (!Number.isSafeInteger(limit) || limit < 0)
+      throw new RangeError("Invalid Apollo activity limit");
+    const since =
+      query.since === undefined ? -Infinity : Date.parse(query.since);
+    if (Number.isNaN(since))
+      throw new RangeError("Invalid Apollo activity lower bound");
+    if (limit === 0) return [];
     const json = await post("/v1/emailer_messages/search", {
-      per_page: query.limit ?? DEFAULT_ACTIVITY_LIMIT,
+      per_page: limit,
       ...(query.contactEmail ? { q_keywords: query.contactEmail } : {}),
     });
     const rows =
@@ -549,11 +559,12 @@ export const apolloSource = (options: ApolloOptions): EngagementSource => {
       ];
     });
 
-    const { since } = query;
-
-    return since
-      ? activities.filter((activity) => activity.occurredAt >= since)
-      : activities;
+    return activities
+      .filter(
+        (activity) =>
+          query.since === undefined || Date.parse(activity.occurredAt) >= since,
+      )
+      .slice(0, limit);
   };
 
   // Every call is recorded for `@absolutejs/engagement/health`.
